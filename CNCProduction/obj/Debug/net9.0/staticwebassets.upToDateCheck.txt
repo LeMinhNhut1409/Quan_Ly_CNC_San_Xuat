@@ -1,0 +1,4 @@
+wwwroot\css\site.css
+wwwroot\js\cnc-lang.js
+C:\CNCProduction\wwwroot\css\site.css
+C:\CNCProduction\wwwroot\js\cnc-lang.js

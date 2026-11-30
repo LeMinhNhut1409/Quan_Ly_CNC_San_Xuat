@@ -1,0 +1,6 @@
+@model Employee
+<h2>Sửa công nhân</h2><form method="post"><input type="hidden" asp-for="Id"><div asp-validation-summary="All" class="text-danger"></div>
+<div class="mb-3"><label asp-for="EmployeeCode" class="form-label">Mã</label><input asp-for="EmployeeCode" class="form-control"></div>
+<div class="mb-3"><label asp-for="FullName" class="form-label">Họ tên</label><input asp-for="FullName" class="form-control"></div>
+<div class="mb-3"><label asp-for="ChineseName" class="form-label">Tên Trung</label><input asp-for="ChineseName" class="form-control"></div>
+<div class="form-check mb-3"><input asp-for="IsActive" class="form-check-input"><label asp-for="IsActive" class="form-check-label">Đang hoạt động</label></div><button class="btn btn-primary">Cập nhật</button></form>

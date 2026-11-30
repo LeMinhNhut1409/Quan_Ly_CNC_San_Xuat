@@ -1,0 +1,4 @@
+@model IEnumerable<Machine>
+<h2>Máy CNC <a class="btn btn-primary btn-sm" asp-action="Create">Thêm máy</a></h2>
+<table class="table table-striped"><thead><tr><th>Mã máy</th><th>Tên</th><th>Khu vực</th><th>Cycle time (giây)</th><th></th></tr></thead><tbody>
+@foreach(var x in Model){<tr><td>@x.MachineCode</td><td>@x.MachineName</td><td>@x.Area</td><td>@x.DefaultCycleTimeSeconds</td><td><a asp-action="Edit" asp-route-id="@x.Id">Sửa</a><form asp-action="Delete" asp-route-id="@x.Id" method="post" class="d-inline">@Html.AntiForgeryToken()<button class="btn btn-link text-danger" onclick="return confirm('Ngừng máy này?')">Ngừng</button></form></td></tr>}</tbody></table>

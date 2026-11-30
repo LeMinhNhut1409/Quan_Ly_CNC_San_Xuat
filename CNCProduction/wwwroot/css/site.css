@@ -1,0 +1,131 @@
+body {
+    background-color: #f4f6f9 !important;
+    color: #0f172a !important;
+}
+
+.cnc-wrap {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 8px 12px 32px;
+}
+
+.cnc-header {
+    margin-bottom: 20px;
+}
+
+.cnc-title {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.cnc-subtitle {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.kpi-card {
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 12px !important;
+    padding: 18px 20px !important;
+    height: 100%;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+}
+
+.kpi-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.kpi-value {
+    margin-top: 8px;
+    font-size: 30px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.1;
+}
+
+.progress-track {
+    margin-top: 12px;
+    height: 7px;
+    background-color: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #2563eb;
+    border-radius: 999px;
+}
+
+.section-bar {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.section-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.table-card {
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+}
+
+.cnc-table th {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    background-color: #f8fafc !important;
+    padding: 12px 16px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.cnc-table td {
+    padding: 13px 16px !important;
+    font-size: 14px;
+    vertical-align: middle !important;
+}
+
+.num {
+    text-align: right !important;
+    font-variant-numeric: tabular-nums;
+}
+
+.action-col {
+    text-align: right !important;
+}
+
+.machine-chip {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: #e0f2fe;
+    color: #0369a1;
+}
+
+.link-detail {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+    .link-detail:hover {
+        text-decoration: underline;
+    }

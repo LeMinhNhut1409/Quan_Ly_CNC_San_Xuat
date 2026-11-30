@@ -1,0 +1,5 @@
+@model IEnumerable<Employee>
+<h2>Công nhân <a class="btn btn-primary btn-sm" asp-action="Create">Thêm công nhân</a></h2>
+<table class="table table-striped"><thead><tr><th>Mã</th><th>Họ tên</th><th>Tên Trung</th><th>Trạng thái</th><th></th></tr></thead><tbody>
+@foreach(var x in Model){<tr><td>@x.EmployeeCode</td><td>@x.FullName</td><td>@x.ChineseName</td><td>@(x.IsActive?"Đang làm":"Ngừng")</td><td><a asp-action="Edit" asp-route-id="@x.Id">Sửa</a><form asp-action="Delete" asp-route-id="@x.Id" method="post" class="d-inline">@Html.AntiForgeryToken()<button class="btn btn-link text-danger" onclick="return confirm('Ngừng kích hoạt công nhân này?')">Ngừng</button></form></td></tr>}
+</tbody></table>

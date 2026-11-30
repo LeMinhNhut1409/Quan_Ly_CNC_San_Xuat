@@ -1,0 +1,3 @@
+@model Machine
+<h2>Thêm máy CNC</h2><form method="post"><div asp-validation-summary="All" class="text-danger"></div>
+<div class="mb-3"><label class="form-label">Mã máy</label><input asp-for="MachineCode" class="form-control"></div><div class="mb-3"><label class="form-label">Tên máy</label><input asp-for="MachineName" class="form-control"></div><div class="mb-3"><label class="form-label">Khu vực</label><input asp-for="Area" class="form-control"></div><div class="mb-3"><label class="form-label">Cycle time mặc định (giây/sản phẩm)</label><input asp-for="DefaultCycleTimeSeconds" class="form-control"></div><button class="btn btn-primary">Lưu</button></form>

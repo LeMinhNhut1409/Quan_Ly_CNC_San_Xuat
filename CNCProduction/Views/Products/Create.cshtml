@@ -1,0 +1,3 @@
+@model Product
+<h2>Thêm sản phẩm</h2><form method="post"><div asp-validation-summary="All" class="text-danger"></div>
+<div class="mb-3"><label class="form-label">Mã hàng</label><input asp-for="ProductCode" class="form-control"></div><div class="mb-3"><label class="form-label">Tên sản phẩm</label><input asp-for="ProductName" class="form-control"></div><div class="mb-3"><label class="form-label">Cycle time (giây/sản phẩm)</label><input asp-for="CycleTimeSeconds" class="form-control"></div><div class="mb-3"><label class="form-label">Lưu ý mặc định</label><textarea asp-for="DefaultSpecialInstructions" class="form-control"></textarea></div><button class="btn btn-primary">Lưu</button></form>

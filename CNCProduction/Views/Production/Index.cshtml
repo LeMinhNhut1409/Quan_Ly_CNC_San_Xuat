@@ -1,0 +1,4 @@
+@model IEnumerable<ProductionRun>
+<h2>Lệnh sản xuất <a class="btn btn-primary btn-sm" asp-action="Create">Tạo lệnh</a></h2>
+<div class="table-responsive"><table class="table table-striped"><thead><tr><th>Ngày</th><th>Công nhân</th><th>Máy</th><th>Mã hàng</th><th>Ca</th><th>Mục tiêu</th><th>Thực tế</th><th></th></tr></thead><tbody>
+@foreach(var x in Model){<tr><td>@x.ProductionDate</td><td>@x.Employee?.FullName</td><td>@x.Machine?.MachineCode</td><td>@x.Product?.ProductCode</td><td>@x.StartAt.ToString("HH:mm")–@x.EndAt.ToString("HH:mm")</td><td>@(x.ManualShiftTarget ?? x.RequiredQuantity)</td><td>@x.HourlyRecords.Sum(h=>h.ActualQuantity)</td><td><a asp-action="Details" asp-route-id="@x.Id">Mở</a></td></tr>}</tbody></table></div>

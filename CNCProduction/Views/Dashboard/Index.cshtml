@@ -1,0 +1,97 @@
+@{
+        var report = ViewBag.Report as ProductionReportViewModel ?? new ProductionReportViewModel();
+    }
+
+    <hr class="my-4" />
+
+    <div class="section-bar">
+        <div>
+            <h4 class="section-title" data-i18n="report_title">Báo cáo sản xuất tuần / tháng</h4>
+            <div class="text-muted small">
+                <span data-i18n="report_range">Khoảng thời gian</span>:
+                <strong>@report.RangeStart.ToString("dd/MM/yyyy")</strong> - <strong>@report.RangeEnd.ToString("dd/MM/yyyy")</strong>
+            </div>
+        </div>
+
+        <div class="btn-group" role="group">
+            <a asp-controller="Dashboard" asp-action="Index" asp-route-reportPeriod="week"
+               class="btn btn-sm @(report.Period == "week" ? "btn-primary" : "btn-outline-primary")"
+               data-i18n="period_week">
+                Theo tuần
+            </a>
+            <a asp-controller="Dashboard" asp-action="Index" asp-route-reportPeriod="month"
+               class="btn btn-sm @(report.Period == "month" ? "btn-primary" : "btn-outline-primary")"
+               data-i18n="period_month">
+                Theo tháng
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-3">
+            <div class="kpi-card">
+                <div class="kpi-label" data-i18n="dept_total_actual">Tổng bộ phận sản xuất</div>
+                <div class="kpi-value">@report.DepartmentActual</div>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="kpi-card">
+                <div class="kpi-label" data-i18n="dept_total_target">Tổng mục tiêu bộ phận</div>
+                <div class="kpi-value">@report.DepartmentTarget</div>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="kpi-card">
+                <div class="kpi-label" data-i18n="dept_active_emp">Nhân viên có sản lượng</div>
+                <div class="kpi-value">@report.ActiveEmployees</div>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="kpi-card">
+                <div class="kpi-label" data-i18n="dept_rate">Tỷ lệ đạt bộ phận</div>
+                <div class="kpi-value">@report.DepartmentRate%</div>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width: @(Math.Clamp(report.DepartmentRate, 0, 100))%;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-card table-responsive">
+        <table class="table table-striped cnc-table mb-0">
+            <thead>
+                <tr>
+                    <th data-i18n="col_worker">Công nhân</th>
+                    <th data-i18n="col_dept">Bộ phận</th>
+                    <th class="num" data-i18n="col_runs">Số lệnh</th>
+                    <th class="num" data-i18n="col_target">Mục tiêu</th>
+                    <th class="num" data-i18n="col_actual">Thực tế</th>
+                    <th class="action-col" data-i18n="col_rate">Tỷ lệ đạt</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!report.Employees.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4" data-i18n="no_report_data">
+                            Chưa có dữ liệu sản xuất trong kỳ này
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var emp in report.Employees)
+                    {
+                        <tr>
+                            <td><strong>@emp.EmployeeName</strong></td>
+                            <td><span class="machine-chip">@emp.Department</span></td>
+                            <td class="num">@emp.RunCount</td>
+                            <td class="num">@emp.TargetQuantity</td>
+                            <td class="num"><strong>@emp.ActualQuantity</strong></td>
+                            <td class="action-col">@emp.CompletionRate%</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>

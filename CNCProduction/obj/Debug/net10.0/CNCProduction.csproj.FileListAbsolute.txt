@@ -1,0 +1,14 @@
+C:\CNCProduction\obj\Debug\net10.0\CNCProduction.csproj.AssemblyReference.cache
+C:\CNCProduction\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js
+C:\CNCProduction\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js
+C:\CNCProduction\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js
+C:\CNCProduction\obj\Debug\net10.0\HotReload\browser-tools-key.public.json
+C:\CNCProduction\obj\Debug\net10.0\HotReload\browser-tools-key.private.json
+C:\CNCProduction\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\CNCProduction\obj\Debug\net10.0\CNCProduction.GeneratedMSBuildEditorConfig.editorconfig
+C:\CNCProduction\obj\Debug\net10.0\CNCProduction.AssemblyInfoInputs.cache
+C:\CNCProduction\obj\Debug\net10.0\CNCProduction.AssemblyInfo.cs
+C:\CNCProduction\obj\Debug\net10.0\CNCProduction.csproj.CoreCompileInputs.cache
+C:\CNCProduction\obj\Debug\net10.0\CNCProduction.MvcApplicationPartsAssemblyInfo.cache
+C:\CNCProduction\obj\Debug\net10.0\CNCProduction.RazorAssemblyInfo.cache
+C:\CNCProduction\obj\Debug\net10.0\CNCProduction.RazorAssemblyInfo.cs

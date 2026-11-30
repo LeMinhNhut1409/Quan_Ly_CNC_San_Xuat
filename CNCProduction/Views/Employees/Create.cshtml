@@ -1,0 +1,7 @@
+@model Employee
+<h2>Thêm công nhân</h2>
+<form method="post"><div asp-validation-summary="All" class="text-danger"></div>
+<div class="mb-3"><label asp-for="EmployeeCode" class="form-label">Mã công nhân</label><input asp-for="EmployeeCode" class="form-control"></div>
+<div class="mb-3"><label asp-for="FullName" class="form-label">Họ tên</label><input asp-for="FullName" class="form-control"></div>
+<div class="mb-3"><label asp-for="ChineseName" class="form-label">Tên tiếng Trung</label><input asp-for="ChineseName" class="form-control"></div>
+<button class="btn btn-primary">Lưu</button> <a asp-action="Index" class="btn btn-secondary">Quay lại</a></form>
