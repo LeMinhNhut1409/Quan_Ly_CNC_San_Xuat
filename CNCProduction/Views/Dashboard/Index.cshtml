@@ -1,19 +1,156 @@
+@using CNCProduction.Models
 @{
-        var report = ViewBag.Report as ProductionReportViewModel ?? new ProductionReportViewModel();
+    ViewData["Title"] = "Dashboard";
+    var runs = ViewBag.Runs as List<ProductionRun> ?? new List<ProductionRun>();
+    int runCount = ViewBag.RunCount ?? 0;
+    decimal target = ViewBag.Target ?? 0m;
+    decimal actual = ViewBag.Actual ?? 0m;
+    int rate = target <= 0 ? 0 : (int)Math.Round(actual * 100m / target);
+
+    var report = ViewBag.Report as ProductionReportViewModel ?? new ProductionReportViewModel();
+
+    string GetPropText(object? obj, params string[] names)
+    {
+        if (obj == null) return "";
+        var type = obj.GetType();
+        foreach (var name in names)
+        {
+            var val = type.GetProperty(name)?.GetValue(obj)?.ToString();
+            if (!string.IsNullOrWhiteSpace(val)) return val;
+        }
+        return "";
     }
+}
+
+<div class="cnc-wrap">
+    <div class="page-header">
+        <div>
+            <h2 class="page-title" data-i18n="today_overview">Tổng quan sản xuất hôm nay</h2>
+            <p class="page-subtitle" data-i18n="today_subtitle">Theo dõi tiến độ lệnh sản xuất và trạng thái máy CNC theo thời gian thực</p>
+        </div>
+    </div>
+
+    <!-- 4 KPI cards hôm nay -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-3">
+            <div class="kpi-card">
+                <div class="kpi-label" data-i18n="kpi_runs">Lệnh sản xuất</div>
+                <div class="kpi-value">@runCount</div>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="kpi-card">
+                <div class="kpi-label" data-i18n="kpi_target">Mục tiêu</div>
+                <div class="kpi-value">@target</div>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="kpi-card">
+                <div class="kpi-label" data-i18n="kpi_actual">Thực tế</div>
+                <div class="kpi-value">@actual</div>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="kpi-card">
+                <div class="kpi-label" data-i18n="kpi_rate">Tỷ lệ đạt</div>
+                <div class="kpi-value">@rate%</div>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width: @(Math.Clamp(rate, 0, 100))%;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Danh sách lệnh đang chạy hôm nay -->
+    <div class="section-bar">
+        <h4 class="section-title" data-i18n="running_list">Danh sách đang chạy</h4>
+        <a asp-controller="Production" asp-action="Create" class="btn btn-primary btn-sm" data-i18n="btn_create_run">
+            + Tạo lệnh sản xuất
+        </a>
+    </div>
+
+    <div class="table-card table-responsive">
+        <table class="table table-striped cnc-table mb-0">
+            <thead>
+                <tr>
+                    <th data-i18n="col_worker">Công nhân</th>
+                    <th data-i18n="col_machine">Máy</th>
+                    <th data-i18n="col_product">Mã hàng</th>
+                    <th class="num" data-i18n="col_target">Mục tiêu</th>
+                    <th class="num" data-i18n="col_actual">Thực tế</th>
+                    <th class="action-col" data-i18n="col_action">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!runs.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4" data-i18n="no_running_runs">
+                            Chưa có lệnh sản xuất nào hôm nay
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var r in runs)
+                    {
+                        var workerName = GetPropText(r.Employee, "FullName", "Name");
+                        if (string.IsNullOrWhiteSpace(workerName)) workerName = $"NV #{r.EmployeeId}";
+
+                        var machineLabel = GetPropText(r.Machine, "Code", "MachineCode", "Name");
+                        if (string.IsNullOrWhiteSpace(machineLabel)) machineLabel = $"M#{r.MachineId}";
+
+                        var productLabel = GetPropText(r.Product, "Code", "ProductCode", "Sku", "Name");
+                        if (string.IsNullOrWhiteSpace(productLabel)) productLabel = $"P#{r.ProductId}";
+
+                        var rowTarget = r.ManualShiftTarget ?? r.RequiredQuantity;
+                        var rowActual = r.HourlyRecords?.Sum(h => h.ActualQuantity) ?? 0;
+
+                        <tr>
+                            <td><strong>@workerName</strong></td>
+                            <td><span class="machine-chip">@machineLabel</span></td>
+                            <td><span class="product-code">@productLabel</span></td>
+                            <td class="num">@rowTarget</td>
+                            <td class="num">@rowActual</td>
+                            <td class="action-col">
+                                <a asp-controller="Production" asp-action="Details" asp-route-id="@r.Id" class="btn btn-link btn-sm p-0" data-i18n="btn_detail">
+                                    Chi tiết
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
 
     <hr class="my-4" />
 
+    <!-- Báo cáo sản xuất Ngày / Tuần / Tháng -->
     <div class="section-bar">
         <div>
-            <h4 class="section-title" data-i18n="report_title">Báo cáo sản xuất tuần / tháng</h4>
+            <h4 class="section-title" data-i18n="report_title">Báo cáo sản xuất ngày / tuần / tháng</h4>
             <div class="text-muted small">
                 <span data-i18n="report_range">Khoảng thời gian</span>:
-                <strong>@report.RangeStart.ToString("dd/MM/yyyy")</strong> - <strong>@report.RangeEnd.ToString("dd/MM/yyyy")</strong>
+                @if (report.RangeStart.Date == report.RangeEnd.Date)
+                {
+                    <strong>@report.RangeStart.ToString("dd/MM/yyyy")</strong>
+                }
+                else
+                {
+                    <strong>@report.RangeStart.ToString("dd/MM/yyyy")</strong>
+                    <span> - </span>
+                    <strong>@report.RangeEnd.ToString("dd/MM/yyyy")</strong>
+                }
             </div>
         </div>
 
         <div class="btn-group" role="group">
+            <a asp-controller="Dashboard" asp-action="Index" asp-route-reportPeriod="day"
+               class="btn btn-sm @(report.Period == "day" ? "btn-primary" : "btn-outline-primary")"
+               data-i18n="period_day">
+                Hôm nay
+            </a>
             <a asp-controller="Dashboard" asp-action="Index" asp-route-reportPeriod="week"
                class="btn btn-sm @(report.Period == "week" ? "btn-primary" : "btn-outline-primary")"
                data-i18n="period_week">
@@ -27,6 +164,7 @@
         </div>
     </div>
 
+    <!-- Tổng bộ phận -->
     <div class="row g-3 mb-4">
         <div class="col-6 col-xl-3">
             <div class="kpi-card">
@@ -57,6 +195,7 @@
         </div>
     </div>
 
+    <!-- Bảng thống kê theo nhân viên -->
     <div class="table-card table-responsive">
         <table class="table table-striped cnc-table mb-0">
             <thead>
@@ -95,3 +234,4 @@
             </tbody>
         </table>
     </div>
+</div>

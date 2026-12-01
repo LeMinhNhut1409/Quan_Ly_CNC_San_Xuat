@@ -1,11 +1,108 @@
 @model ProductionRun
-@{ var target = Model.ManualShiftTarget ?? Model.RequiredQuantity; var actual = Model.HourlyRecords.Sum(x=>x.ActualQuantity); }
-<div class="d-flex justify-content-between flex-wrap gap-2"><div><h2>Chi tiết lệnh #@Model.Id</h2><p>@Model.Employee?.FullName · @Model.Machine?.MachineCode · @Model.Product?.ProductCode · @Model.StartAt.ToString("dd/MM HH:mm")–@Model.EndAt.ToString("dd/MM HH:mm")</p></div><a asp-action="Index" class="btn btn-outline-secondary align-self-start">Danh sách</a></div>
-<div class="row g-3 mb-3"><div class="col-4"><div class="stat"><small>Mục tiêu ca</small><h3>@target</h3></div></div><div class="col-4"><div class="stat"><small>Thực tế</small><h3>@actual</h3></div></div><div class="col-4"><div class="stat"><small>Còn thiếu</small><h3>@Math.Max(0,target-actual)</h3></div></div></div>
-<h4>Sản lượng theo giờ</h4><div class="table-responsive"><table class="table table-bordered align-middle"><thead><tr><th>Khung giờ</th><th>Mục tiêu</th><th>Thực tế</th><th>Chênh lệch</th><th>Cập nhật</th></tr></thead><tbody>
-@foreach(var h in Model.HourlyRecords.OrderBy(x=>x.StartAt)){<tr class="@(h.IsBreak?"table-secondary":"")"><td>@h.StartAt.ToString("HH:mm")–@h.EndAt.ToString("HH:mm") @(h.IsBreak?"(Nghỉ)":"")</td>
-<td>@h.PlannedQuantity</td><td>@h.ActualQuantity</td><td>@(h.ActualQuantity-h.PlannedQuantity)</td><td><form asp-action="UpdateHour" method="post" class="d-flex gap-1 flex-wrap"><input type="hidden" name="id" value="@Model.Id"><input type="hidden" name="hourlyId" value="@h.Id"><input name="plannedQuantity" type="number" min="0" value="@h.PlannedQuantity" class="form-control form-control-sm" style="width:85px" title="Mục tiêu"><input name="actualQuantity" type="number" min="0" value="@h.ActualQuantity" class="form-control form-control-sm" style="width:85px" title="Thực tế"><input name="note" value="@h.Note" class="form-control form-control-sm" placeholder="Ghi chú" style="min-width:120px"><button class="btn btn-sm btn-primary">Lưu</button></form></td></tr>}
-</tbody></table></div>
-<h4 class="mt-4">Lưu ý đặc biệt / bàn giao</h4>
-<form asp-action="AddNote" method="post" class="row g-2 mb-3"><input type="hidden" name="id" value="@Model.Id"><div class="col-md-9"><input name="content" class="form-control" required placeholder="Nhập lưu ý: thay dao, chờ phôi, lỗi QC..."></div><div class="col-md-2 form-check align-self-center"><input name="isImportant" type="checkbox" value="true" class="form-check-input" id="important"><label for="important" class="form-check-label">Quan trọng</label></div><div class="col-md-1"><button class="btn btn-primary">Thêm</button></div></form>
-@foreach(var n in Model.Notes.OrderByDescending(x=>x.CreatedAt)){<div class="alert @(n.IsImportant?"alert-warning":"alert-light") d-flex justify-content-between"><span>@n.CreatedAt.ToLocalTime().ToString("HH:mm") — @n.Content</span><form asp-action="DeleteNote" method="post"><input type="hidden" name="id" value="@Model.Id"><input type="hidden" name="noteId" value="@n.Id"><button class="btn btn-sm btn-outline-danger" onclick="return confirm('Xóa ghi chú?')">Xóa</button></form></div>}
+@{
+    ViewData["Title"] = "Chi tiết lệnh";
+    var target = Model.ManualShiftTarget ?? Model.RequiredQuantity;
+    var actual = Model.HourlyRecords?.Sum(h => h.ActualQuantity) ?? 0;
+}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h2 class="mb-0">
+        <span data-i18n="detail_title_prefix">Chi tiết lệnh</span> #@Model.Id
+    </h2>
+    <a asp-action="Index" class="btn btn-secondary btn-sm" data-i18n="btn_back">Quay lại</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-4">
+        <div class="border rounded p-3">
+            <div class="text-muted small" data-i18n="col_target">Mục tiêu</div>
+            <div class="fs-5 fw-bold">@target</div>
+        </div>
+    </div>
+    <div class="col-4">
+        <div class="border rounded p-3">
+            <div class="text-muted small" data-i18n="col_actual">Thực tế</div>
+            <div class="fs-5 fw-bold">@actual</div>
+        </div>
+    </div>
+    <div class="col-4">
+        <div class="border rounded p-3">
+            <div class="text-muted small" data-i18n="detail_diff">Chênh lệch</div>
+            <div class="fs-5 fw-bold">@(actual - target)</div>
+        </div>
+    </div>
+</div>
+
+<h4 class="mb-2" data-i18n="detail_hourly_title">Sản lượng theo giờ</h4>
+<div class="table-responsive mb-4">
+    <table class="table table-bordered align-middle">
+        <thead>
+            <tr>
+                <th data-i18n="detail_slot">Khung giờ</th>
+                <th data-i18n="detail_planned">Kế hoạch</th>
+                <th data-i18n="col_actual">Thực tế</th>
+                <th data-i18n="detail_diff">Chênh lệch</th>
+                <th data-i18n="detail_note">Ghi chú</th>
+                <th data-i18n="col_action">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var h in (Model.HourlyRecords ?? Enumerable.Empty<HourlyProduction>()).OrderBy(x => x.StartAt))
+            {
+                <tr class="@(h.IsBreak ? "table-secondary" : "")">
+                    <td>@h.StartAt.ToString("HH:mm") - @h.EndAt.ToString("HH:mm")</td>
+                    <td>@h.PlannedQuantity</td>
+                    <td>@h.ActualQuantity</td>
+                    <td>@(h.ActualQuantity - h.PlannedQuantity)</td>
+                    <td>@h.Note</td>
+                    <td>
+                        <form asp-action="UpdateHour" method="post" class="d-flex gap-1 align-items-center">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@Model.Id" />
+                            <input type="hidden" name="hourlyId" value="@h.Id" />
+                            <input type="number" name="plannedQuantity" value="@h.PlannedQuantity" min="0" class="form-control form-control-sm" style="width:85px" />
+                            <input type="number" name="actualQuantity" value="@h.ActualQuantity" min="0" class="form-control form-control-sm" style="width:85px" />
+                            <input type="text" name="note" value="@h.Note" class="form-control form-control-sm" style="width:140px"
+                                   data-i18n="ph_note" data-i18n-attr="placeholder" placeholder="Ghi chú" />
+                            <button type="submit" class="btn btn-primary btn-sm" data-i18n="btn_save">Lưu</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<h4 class="mb-2" data-i18n="detail_special_notes">Lưu ý đặc biệt / bàn giao</h4>
+<form asp-action="AddNote" method="post" class="row g-2 mb-3">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" value="@Model.Id" />
+    <div class="col-md-7">
+        <input type="text" name="content" class="form-control" required
+               data-i18n="ph_add_note" data-i18n-attr="placeholder" placeholder="Nhập nội dung lưu ý / bàn giao..." />
+    </div>
+    <div class="col-md-3 d-flex align-items-center">
+        <div class="form-check">
+            <input type="checkbox" name="isImportant" value="true" class="form-check-input" id="chkImportant" />
+            <label class="form-check-label" for="chkImportant" data-i18n="detail_important">Quan trọng</label>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100" data-i18n="btn_save">Lưu</button>
+    </div>
+</form>
+
+@foreach (var n in Model.Notes.OrderByDescending(x => x.CreatedAt))
+{
+    <div class="alert @(n.IsImportant ? "alert-warning" : "alert-light") d-flex justify-content-between align-items-center">
+        <div>
+            <strong>@n.CreatedAt.ToString("dd/MM HH:mm")</strong>: @n.Content
+        </div>
+        <form asp-action="DeleteNote" method="post" class="ms-2">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.Id" />
+            <input type="hidden" name="noteId" value="@n.Id" />
+            <button type="submit" class="btn btn-sm btn-outline-danger" data-i18n="btn_delete">Xóa</button>
+        </form>
+    </div>
+}

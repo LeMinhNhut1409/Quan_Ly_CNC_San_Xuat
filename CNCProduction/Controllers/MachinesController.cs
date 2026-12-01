@@ -33,4 +33,15 @@ public class MachinesController(AppDbContext db) : Controller
         if (item != null) { item.IsActive = false; await db.SaveChangesAsync(); }
         return RedirectToAction(nameof(Index));
     }
+    //xóa
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Stop(int id)
+    {
+        var item = await db.Machines.FindAsync(id);
+        if (item == null) return NotFound();
+
+        db.Machines.Remove(item);
+        await db.SaveChangesAsync();
+        return RedirectToAction(nameof(Index));
+    }
 }

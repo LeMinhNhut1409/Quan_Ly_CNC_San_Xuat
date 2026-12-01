@@ -1,16 +1,81 @@
 @model ProductionRun
-<h2>Tạo lệnh sản xuất</h2>
-<form method="post"><div asp-validation-summary="All" class="text-danger"></div>
-<div class="row g-3">
-<div class="col-md-4"><label class="form-label">Ngày sản xuất</label><input asp-for="ProductionDate" type="date" class="form-control"></div>
-<div class="col-md-4"><label class="form-label">Công nhân</label><select asp-for="EmployeeId" asp-items="ViewBag.Employees" class="form-select"><option value="">-- Chọn --</option></select></div>
-<div class="col-md-4"><label class="form-label">Máy CNC</label><select asp-for="MachineId" asp-items="ViewBag.Machines" class="form-select"><option value="">-- Chọn --</option></select></div>
-<div class="col-md-4"><label class="form-label">Mã sản phẩm</label><select asp-for="ProductId" asp-items="ViewBag.Products" class="form-select"><option value="">-- Chọn --</option></select></div>
-<div class="col-md-4"><label class="form-label">Ca làm việc</label><select asp-for="ShiftId" asp-items="ViewBag.Shifts" class="form-select"><option value="">-- Chọn --</option></select></div>
-<div class="col-md-4"><label class="form-label">Sản lượng yêu cầu</label><input asp-for="RequiredQuantity" type="number" min="0" class="form-control"></div>
-<div class="col-md-4"><label class="form-label">Mục tiêu ca nhập tay (không bắt buộc)</label><input asp-for="ManualShiftTarget" type="number" min="0" class="form-control"></div>
-<div class="col-md-4"><label class="form-label">Cycle time thực tế (giây/sản phẩm, tùy chọn)</label><input asp-for="CycleTimeSecondsOverride" type="number" min="0.01" step="0.01" class="form-control" placeholder="Để trống dùng định mức mã hàng"></div>
-<div class="col-md-4"><label class="form-label">Bắt đầu</label><input asp-for="StartAt" type="datetime-local" class="form-control"></div>
-<div class="col-md-4"><label class="form-label">Kết thúc</label><input asp-for="EndAt" type="datetime-local" class="form-control"></div>
-</div><p class="text-muted mt-3">Mặc định ca ngày 07:30–19:30. Ca đêm cần chọn ngày bắt đầu và giờ kết thúc sang ngày kế tiếp (19:30–07:30).</p>
-<button class="btn btn-primary mt-2">Tạo và tính kế hoạch giờ</button> <a asp-action="Index" class="btn btn-secondary mt-2">Hủy</a></form>
+@{
+    ViewData["Title"] = "Tạo lệnh sản xuất";
+}
+
+<h2 class="mb-3" data-i18n="page_production_create">Tạo lệnh sản xuất</h2>
+
+<form method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label asp-for="ProductionDate" class="form-label" data-i18n="lbl_prod_date">Ngày sản xuất</label>
+            <input asp-for="ProductionDate" type="date" class="form-control" />
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="EmployeeId" class="form-label" data-i18n="lbl_employee">Công nhân</label>
+            <select asp-for="EmployeeId" asp-items="ViewBag.Employees" class="form-select">
+                <option value="" data-i18n="opt_select">-- Chọn --</option>
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="MachineId" class="form-label" data-i18n="lbl_machine">Máy CNC</label>
+            <select asp-for="MachineId" asp-items="ViewBag.Machines" class="form-select">
+                <option value="" data-i18n="opt_select">-- Chọn --</option>
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="ProductId" class="form-label" data-i18n="lbl_product_code">Mã sản phẩm</label>
+            <select asp-for="ProductId" asp-items="ViewBag.Products" class="form-select">
+                <option value="" data-i18n="opt_select">-- Chọn --</option>
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="ShiftId" class="form-label" data-i18n="lbl_shift">Ca làm việc</label>
+            <select asp-for="ShiftId" asp-items="ViewBag.Shifts" class="form-select">
+                <option value="" data-i18n="opt_select">-- Chọn --</option>
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="RequiredQuantity" class="form-label" data-i18n="lbl_req_qty">Sản lượng yêu cầu</label>
+            <input asp-for="RequiredQuantity" type="number" class="form-control" />
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="ManualShiftTarget" class="form-label" data-i18n="lbl_manual_target">Mục tiêu ca nhập tay (không bắt buộc)</label>
+            <input asp-for="ManualShiftTarget" type="number" class="form-control" />
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="CycleTimeSecondsOverride" class="form-label" data-i18n="lbl_actual_cycle">Cycle time thực tế (giây/sản phẩm, tùy chọn)</label>
+            <input asp-for="CycleTimeSecondsOverride" type="number" step="0.01" class="form-control"
+                   data-i18n="ph_actual_cycle" data-i18n-attr="placeholder"
+                   placeholder="Để trống dùng định mức mã hàng" />
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="StartAt" class="form-label" data-i18n="lbl_start_at">Bắt đầu</label>
+            <input asp-for="StartAt" type="datetime-local" class="form-control" />
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="EndAt" class="form-label" data-i18n="lbl_end_at">Kết thúc</label>
+            <input asp-for="EndAt" type="datetime-local" class="form-control" />
+        </div>
+    </div>
+
+    <p class="text-muted mt-3" data-i18n="hint_shift_time">
+        Mặc định ca ngày 07:30–19:30. Ca đêm cần chọn ngày bắt đầu và giờ kết thúc sang ngày kế tiếp (19:30–07:30).
+    </p>
+
+    <div class="d-flex gap-2 mt-2">
+        <button type="submit" class="btn btn-primary" data-i18n="btn_create_and_plan">Tạo và tính kế hoạch giờ</button>
+        <a asp-action="Index" class="btn btn-secondary" data-i18n="btn_cancel">Hủy</a>
+    </div>
+</form>

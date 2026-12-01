@@ -1,5 +1,44 @@
-@model IEnumerable<Employee>
-<h2>Công nhân <a class="btn btn-primary btn-sm" asp-action="Create">Thêm công nhân</a></h2>
-<table class="table table-striped"><thead><tr><th>Mã</th><th>Họ tên</th><th>Tên Trung</th><th>Trạng thái</th><th></th></tr></thead><tbody>
-@foreach(var x in Model){<tr><td>@x.EmployeeCode</td><td>@x.FullName</td><td>@x.ChineseName</td><td>@(x.IsActive?"Đang làm":"Ngừng")</td><td><a asp-action="Edit" asp-route-id="@x.Id">Sửa</a><form asp-action="Delete" asp-route-id="@x.Id" method="post" class="d-inline">@Html.AntiForgeryToken()<button class="btn btn-link text-danger" onclick="return confirm('Ngừng kích hoạt công nhân này?')">Ngừng</button></form></td></tr>}
-</tbody></table>
+@model IEnumerable<CNCProduction.Models.Employee>
+@{
+    ViewData["Title"] = "Công nhân";
+}
+
+<div class="d-flex align-items-center gap-2 mb-3">
+    <h2 class="mb-0" data-i18n="page_employees_title">Công nhân</h2>
+    <a class="btn btn-primary btn-sm" asp-action="Create" data-i18n="btn_add_worker">Thêm công nhân</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th data-i18n="col_code">Mã</th>
+                <th data-i18n="col_fullname">Họ tên</th>
+                <th data-i18n="col_zh_name">Tên Trung</th>
+                <th data-i18n="col_status">Trạng thái</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var x in Model)
+            {
+                var statusKey = x.IsActive ? "status_working" : "status_inactive";
+                var statusText = x.IsActive ? "Đang làm" : "Ngừng làm";
+                <tr>
+                    <td>@x.EmployeeCode</td>
+                    <td>@x.FullName</td>
+                    <td>@x.ChineseName</td>
+                    <td><span data-i18n="@statusKey">@statusText</span></td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@x.Id" data-i18n="btn_edit">Sửa</a>
+                        <form asp-action="Delete" asp-route-id="@x.Id" method="post" class="d-inline ms-2"
+                              onsubmit="return confirm('Bạn có chắc muốn xóa công nhân này không?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-link btn-sm text-danger p-0 align-baseline" data-i18n="btn_stop">Ngừng</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

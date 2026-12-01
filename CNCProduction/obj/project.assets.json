@@ -4716,11 +4716,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\CNCProduction\\CNCProduction.csproj",
+      "projectUniqueName": "C:\\Users\\IT\\Documents\\GitHub\\Quan_Ly_CNC_San_Xuat\\CNCProduction\\CNCProduction.csproj",
       "projectName": "CNCProduction",
-      "projectPath": "C:\\CNCProduction\\CNCProduction.csproj",
+      "projectPath": "C:\\Users\\IT\\Documents\\GitHub\\Quan_Ly_CNC_San_Xuat\\CNCProduction\\CNCProduction.csproj",
       "packagesPath": "C:\\Users\\IT\\.nuget\\packages\\",
-      "outputPath": "C:\\CNCProduction\\obj\\",
+      "outputPath": "C:\\Users\\IT\\Documents\\GitHub\\Quan_Ly_CNC_San_Xuat\\CNCProduction\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

@@ -1,4 +1,42 @@
-@model IEnumerable<Product>
-<h2>Sản phẩm <a class="btn btn-primary btn-sm" asp-action="Create">Thêm sản phẩm</a></h2>
-<table class="table table-striped"><thead><tr><th>Mã hàng</th><th>Tên hàng</th><th>Cycle time (giây)</th><th>Ghi chú mặc định</th><th></th></tr></thead><tbody>
-@foreach(var x in Model){<tr><td>@x.ProductCode</td><td>@x.ProductName</td><td>@x.CycleTimeSeconds</td><td>@x.DefaultSpecialInstructions</td><td><a asp-action="Edit" asp-route-id="@x.Id">Sửa</a><form asp-action="Delete" asp-route-id="@x.Id" method="post" class="d-inline">@Html.AntiForgeryToken()<button class="btn btn-link text-danger" onclick="return confirm('Ngừng mã hàng?')">Ngừng</button></form></td></tr>}</tbody></table>
+@model IEnumerable<CNCProduction.Models.Product>
+@{
+    ViewData["Title"] = "Sản phẩm";
+}
+
+<div class="d-flex align-items-center gap-2 mb-3">
+    <h2 class="mb-0" data-i18n="page_products_title">Sản phẩm</h2>
+    <a class="btn btn-primary btn-sm" asp-action="Create" data-i18n="btn_add_product">Thêm sản phẩm</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th data-i18n="col_product">Mã hàng</th>
+                <th data-i18n="col_product_name">Tên hàng</th>
+                <th data-i18n="col_cycle_time">Cycle time (giây)</th>
+                <th data-i18n="col_default_note">Ghi chú mặc định</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var x in Model)
+            {
+                <tr>
+                    <td>@x.ProductCode</td>
+                    <td>@x.ProductName</td>
+                    <td>@x.CycleTimeSeconds</td>
+                    <td>@x.DefaultSpecialInstructions</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@x.Id" data-i18n="btn_edit">Sửa</a>
+                        <form asp-action="Delete" asp-route-id="@x.Id" method="post" class="d-inline ms-2"
+                              onsubmit="return confirm('Bạn có chắc muốn xóa sản phẩm này không?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-link btn-sm text-danger p-0 align-baseline" data-i18n="btn_stop">Ngừng</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

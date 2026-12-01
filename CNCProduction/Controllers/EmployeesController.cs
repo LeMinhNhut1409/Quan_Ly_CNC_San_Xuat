@@ -36,4 +36,15 @@ public class EmployeesController(AppDbContext db) : Controller
         if (item != null) { item.IsActive = false; await db.SaveChangesAsync(); }
         return RedirectToAction(nameof(Index));
     }
+    //xóa
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Stop(int id)
+    {
+        var item = await db.Employees.FindAsync(id);
+        if (item == null) return NotFound();
+
+        db.Employees.Remove(item);
+        await db.SaveChangesAsync();
+        return RedirectToAction(nameof(Index));
+    }
 }

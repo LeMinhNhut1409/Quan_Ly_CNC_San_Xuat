@@ -1,4 +1,4 @@
 wwwroot\css\site.css
 wwwroot\js\cnc-lang.js
-C:\CNCProduction\wwwroot\css\site.css
-C:\CNCProduction\wwwroot\js\cnc-lang.js
+C:\Users\IT\Documents\GitHub\Quan_Ly_CNC_San_Xuat\CNCProduction\wwwroot\css\site.css
+C:\Users\IT\Documents\GitHub\Quan_Ly_CNC_San_Xuat\CNCProduction\wwwroot\js\cnc-lang.js

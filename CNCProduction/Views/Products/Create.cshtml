@@ -1,3 +1,35 @@
 @model Product
-<h2>Thêm sản phẩm</h2><form method="post"><div asp-validation-summary="All" class="text-danger"></div>
-<div class="mb-3"><label class="form-label">Mã hàng</label><input asp-for="ProductCode" class="form-control"></div><div class="mb-3"><label class="form-label">Tên sản phẩm</label><input asp-for="ProductName" class="form-control"></div><div class="mb-3"><label class="form-label">Cycle time (giây/sản phẩm)</label><input asp-for="CycleTimeSeconds" class="form-control"></div><div class="mb-3"><label class="form-label">Lưu ý mặc định</label><textarea asp-for="DefaultSpecialInstructions" class="form-control"></textarea></div><button class="btn btn-primary">Lưu</button></form>
+@{
+    ViewData["Title"] = "Thêm sản phẩm";
+}
+
+<h2 class="mb-3" data-i18n="page_product_create">Thêm sản phẩm</h2>
+
+<form method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="ProductCode" class="form-label" data-i18n="lbl_prod_code">Mã hàng</label>
+        <input asp-for="ProductCode" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ProductName" class="form-label" data-i18n="lbl_prod_name">Tên sản phẩm</label>
+        <input asp-for="ProductName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CycleTimeSeconds" class="form-label" data-i18n="lbl_prod_cycle">Cycle time (giây/sản phẩm)</label>
+        <input asp-for="CycleTimeSeconds" type="number" step="0.01" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DefaultSpecialInstructions" class="form-label" data-i18n="lbl_prod_note">Lưu ý mặc định</label>
+        <textarea asp-for="DefaultSpecialInstructions" rows="3" class="form-control"></textarea>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary" data-i18n="btn_save">Lưu</button>
+        <a asp-action="Index" class="btn btn-secondary" data-i18n="btn_back">Quay lại</a>
+    </div>
+</form>

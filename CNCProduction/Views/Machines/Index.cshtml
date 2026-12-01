@@ -1,4 +1,42 @@
-@model IEnumerable<Machine>
-<h2>Máy CNC <a class="btn btn-primary btn-sm" asp-action="Create">Thêm máy</a></h2>
-<table class="table table-striped"><thead><tr><th>Mã máy</th><th>Tên</th><th>Khu vực</th><th>Cycle time (giây)</th><th></th></tr></thead><tbody>
-@foreach(var x in Model){<tr><td>@x.MachineCode</td><td>@x.MachineName</td><td>@x.Area</td><td>@x.DefaultCycleTimeSeconds</td><td><a asp-action="Edit" asp-route-id="@x.Id">Sửa</a><form asp-action="Delete" asp-route-id="@x.Id" method="post" class="d-inline">@Html.AntiForgeryToken()<button class="btn btn-link text-danger" onclick="return confirm('Ngừng máy này?')">Ngừng</button></form></td></tr>}</tbody></table>
+@model IEnumerable<CNCProduction.Models.Machine>
+@{
+    ViewData["Title"] = "Máy CNC";
+}
+
+<div class="d-flex align-items-center gap-2 mb-3">
+    <h2 class="mb-0" data-i18n="page_machines_title">Máy CNC</h2>
+    <a class="btn btn-primary btn-sm" asp-action="Create" data-i18n="btn_add_machine">Thêm máy</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th data-i18n="col_machine_code">Mã máy</th>
+                <th data-i18n="col_name">Tên</th>
+                <th data-i18n="col_area">Khu vực</th>
+                <th data-i18n="col_cycle_time">Cycle time (giây)</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var x in Model)
+            {
+                <tr>
+                    <td>@x.MachineCode</td>
+                    <td>@x.MachineName</td>
+                    <td>@x.Area</td>
+                    <td>@x.DefaultCycleTimeSeconds</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@x.Id" data-i18n="btn_edit">Sửa</a>
+                        <form asp-action="Delete" asp-route-id="@x.Id" method="post" class="d-inline ms-2"
+                              onsubmit="return confirm('Bạn có chắc muốn xóa máy CNC này không?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-link btn-sm text-danger p-0 align-baseline" data-i18n="btn_stop">Ngừng</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

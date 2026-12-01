@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CNCProduction")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fd9f518c6f9c76758643dcfc81193152344e528b")]
 [assembly: System.Reflection.AssemblyProductAttribute("CNCProduction")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CNCProduction")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

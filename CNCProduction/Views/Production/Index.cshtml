@@ -1,4 +1,45 @@
-@model IEnumerable<ProductionRun>
-<h2>Lệnh sản xuất <a class="btn btn-primary btn-sm" asp-action="Create">Tạo lệnh</a></h2>
-<div class="table-responsive"><table class="table table-striped"><thead><tr><th>Ngày</th><th>Công nhân</th><th>Máy</th><th>Mã hàng</th><th>Ca</th><th>Mục tiêu</th><th>Thực tế</th><th></th></tr></thead><tbody>
-@foreach(var x in Model){<tr><td>@x.ProductionDate</td><td>@x.Employee?.FullName</td><td>@x.Machine?.MachineCode</td><td>@x.Product?.ProductCode</td><td>@x.StartAt.ToString("HH:mm")–@x.EndAt.ToString("HH:mm")</td><td>@(x.ManualShiftTarget ?? x.RequiredQuantity)</td><td>@x.HourlyRecords.Sum(h=>h.ActualQuantity)</td><td><a asp-action="Details" asp-route-id="@x.Id">Mở</a></td></tr>}</tbody></table></div>
+@model IEnumerable<CNCProduction.Models.ProductionRun>
+@{
+    ViewData["Title"] = "Lệnh sản xuất";
+}
+
+<div class="d-flex align-items-center gap-2 mb-3">
+    <h2 class="mb-0" data-i18n="page_production_title">Lệnh sản xuất</h2>
+    <a class="btn btn-primary btn-sm" asp-action="Create" data-i18n="btn_create_order">Tạo lệnh</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th data-i18n="col_date">Ngày</th>
+                <th data-i18n="col_worker">Công nhân</th>
+                <th data-i18n="col_machine">Máy</th>
+                <th data-i18n="col_product">Mã hàng</th>
+                <th data-i18n="col_shift">Ca</th>
+                <th data-i18n="col_target">Mục tiêu</th>
+                <th data-i18n="col_actual">Thực tế</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var x in Model)
+            {
+                var target = x.ManualShiftTarget ?? x.RequiredQuantity;
+                var actual = x.HourlyRecords?.Sum(h => h.ActualQuantity) ?? 0;
+                <tr>
+                    <td>@x.ProductionDate.ToString("yyyy-MM-dd")</td>
+                    <td>@(x.Employee?.FullName ?? $"NV #{x.EmployeeId}")</td>
+                    <td>@(x.Machine?.MachineCode ?? $"M#{x.MachineId}")</td>
+                    <td>@(x.Product?.ProductCode ?? $"P#{x.ProductId}")</td>
+                    <td>@($"{x.Shift?.StartTime:hh\\:mm}–{x.Shift?.EndTime:hh\\:mm}")</td>
+                    <td>@target</td>
+                    <td>@actual</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@x.Id" data-i18n="btn_open">Mở</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
